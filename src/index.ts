@@ -74,6 +74,8 @@ export {
   questionsSchema,
   usageSchema,
 } from "./shared/index.js"
+export type { State } from "./state/index.js"
+export { stateSchema } from "./state/index.js"
 export type {
   SystemOneClient,
   SystemOneClientOptions,
@@ -92,5 +94,3 @@ export {
   systemOneRequestSchema,
   systemOneResponseSchema,
 } from "./system/index.js"
-export type { State } from "./state/index.js"
-export { stateSchema } from "./state/index.js"

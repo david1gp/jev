@@ -87,7 +87,7 @@ test("CLI decide primitives build questions and image inputs", async () => {
     expect(predicate.exitCode).toBe(0)
     expect(JSON.parse(predicate.stdout).answers[0]).toMatchObject({ type: "predicate" })
     const content = (
-      server.requestBody?.input as { role: string; content: { type: string; image_url?: string }[] }[]
+      server.requestBody!.input as { role: string; content: { type: string; image_url?: string }[] }[]
     )[0]?.content
     expect(content?.[0]).toMatchObject({ type: "input_text" })
     expect(content?.[1]?.image_url?.startsWith("data:image/png;base64,")).toBe(true)
@@ -147,7 +147,7 @@ test("CLI clef evaluates with Cloudflare credentials and image files", async () 
     expect(JSON.parse(result.stdout).answers.damaged.type).toBe("noul")
     expect(server.authorization).toBe("Bearer cf-secret")
     expect(server.requestBody?.model).toBe("clef-flash")
-    expect((server.requestBody?.images as string[])[0]?.startsWith("data:image/png;base64,")).toBe(true)
+    expect((server.requestBody!.images as string[])[0]?.startsWith("data:image/png;base64,")).toBe(true)
   } finally {
     server.stop()
     await rm(directory, { recursive: true, force: true })
@@ -175,7 +175,7 @@ test("CLI evaluate primitives forward image files as data URLs", async () => {
     ])
 
     expect(result.exitCode).toBe(0)
-    expect((server.requestBody?.images as string[])[0]?.startsWith("data:image/png;base64,")).toBe(true)
+    expect((server.requestBody!.images as string[])[0]?.startsWith("data:image/png;base64,")).toBe(true)
 
     const missing = await cliRun([
       "noul",

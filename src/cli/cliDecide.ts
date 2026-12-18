@@ -1,5 +1,5 @@
 import { createResult, createResultError, type Result } from "@adaptive-ds/result"
-import { decisionsClientCreate, type DecisionsRequest, type DecisionsResponse } from "../index.js"
+import { type DecisionsRequest, type DecisionsResponse, decisionsClientCreate } from "../index.js"
 
 type CliDecideInput = {
   readonly requestInput: unknown

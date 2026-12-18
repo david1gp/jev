@@ -10,11 +10,10 @@ import {
   decisionsPredicate,
   decisionsScore,
   noul,
-  score,
-  systemOneClientCreate,
-  type DecisionsResponse,
   type SystemOneFetch,
   type SystemOneResponse,
+  score,
+  systemOneClientCreate,
 } from "../src/index.js"
 
 const apiKey = process.env.OPENROUTER_API_KEY ?? process.env.JEV_API_KEY

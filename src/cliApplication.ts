@@ -1,23 +1,6 @@
-import { buildApplication, buildCommand, buildRouteMap, type CommandContext, type StricliProcess } from "@stricli/core"
 import { createResult, createResultError, type Result } from "@adaptive-ds/result"
+import { buildApplication, buildCommand, buildRouteMap, type CommandContext, type StricliProcess } from "@stricli/core"
 import packageJson from "../package.json" with { type: "json" }
-import {
-  choice,
-  decisionsChoice,
-  decisionsPredicate,
-  decisionsScore,
-  noul,
-  score,
-  type ChoiceCriteria,
-  type DecisionsChoiceCriteria,
-  type DecisionsInput,
-  type DecisionsPredicateCriteria,
-  type DecisionsScoreLevels,
-  type EntryType,
-  type NoulCriteria,
-  type ScoreCriteria,
-  type JsonValue,
-} from "./index.js"
 import { cliClef } from "./cli/cliClef.js"
 import { cliDecide } from "./cli/cliDecide.js"
 import { cliEvaluate } from "./cli/cliEvaluate.js"
@@ -25,6 +8,23 @@ import { cliImagesRead } from "./cli/cliImagesRead.js"
 import { cliInputRead } from "./cli/cliInputRead.js"
 import { cliResultWrite } from "./cli/cliResultWrite.js"
 import { cliVersionMetadataRender } from "./cliVersionMetadata.js"
+import {
+  type ChoiceCriteria,
+  choice,
+  type DecisionsChoiceCriteria,
+  type DecisionsInput,
+  type DecisionsPredicateCriteria,
+  type DecisionsScoreLevels,
+  decisionsChoice,
+  decisionsPredicate,
+  decisionsScore,
+  type EntryType,
+  type JsonValue,
+  type NoulCriteria,
+  noul,
+  type ScoreCriteria,
+  score,
+} from "./index.js"
 
 type CliCommandContext = Omit<CommandContext, "process"> & { readonly process: StricliProcess }
 

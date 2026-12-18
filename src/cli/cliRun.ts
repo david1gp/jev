@@ -1,5 +1,4 @@
-import { run, type Application, type CommandContext, type StricliProcess } from "@stricli/core"
-import { cliResultWrite } from "./cliResultWrite.js"
+import { type Application, type CommandContext, run, type StricliProcess } from "@stricli/core"
 
 type CliRunOutput = {
   stdout: string

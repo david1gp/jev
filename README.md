@@ -269,11 +269,11 @@ provider live in `examples/` (`jev-text`, `jev-image`, `clef-text`, `clef-image`
 
 The three runtime question helpers create the exact wire shapes; they do not call the API themselves.
 
-| Helper | Signature and semantics |
-| --- | --- |
-| `choice` | `choice(instructions, criteria)` returns `{ type: "choice", instructions, criteria }`. `criteria` is a non-empty record of 1–255 named options. Each option description may be a string, structured JSON value, or `null`. |
-| `score` | `score(instructions, criteria)` returns `{ type: "score", instructions, criteria }`. `criteria` is an ordered array of 2–10 level descriptions; each may be a string, structured JSON value, or `null`. |
-| `noul` | `noul(instructions?, criteria?)` returns `{ type: "noul", instructions }`, optionally with `criteria: { true?, false? }` or `null`; each outcome description may be a string, structured JSON value, or `null`. A request must provide instructions or criteria. It asks a yes/no question and returns the probability of yes. |
+| Helper   | Signature and semantics                                                                                                                                                                                                                                                                                                        |
+| -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `choice` | `choice(instructions, criteria)` returns `{ type: "choice", instructions, criteria }`. `criteria` is a non-empty record of 1–255 named options. Each option description may be a string, structured JSON value, or `null`.                                                                                                     |
+| `score`  | `score(instructions, criteria)` returns `{ type: "score", instructions, criteria }`. `criteria` is an ordered array of 2–10 level descriptions; each may be a string, structured JSON value, or `null`.                                                                                                                        |
+| `noul`   | `noul(instructions?, criteria?)` returns `{ type: "noul", instructions }`, optionally with `criteria: { true?, false? }` or `null`; each outcome description may be a string, structured JSON value, or `null`. A request must provide instructions or criteria. It asks a yes/no question and returns the probability of yes. |
 
 `instructions` accepts an `EntryType`: a string, `null`, a JSON-value array, or a string-keyed JSON-value object. The
 library also permits omitted instructions, matching the upstream JavaScript SDK, provided a Noul request still has
@@ -533,17 +533,17 @@ against `https://api.openai.com/v1/decisions` with default model `gpt-6-luna`; `
 `{ apiToken, accountId?, baseUrl?, model? }` plus the same transport options against the Workers AI Clef endpoint with
 default model `clef`):
 
-| Option | Default | Behavior |
-| --- | --- | --- |
-| `apiKey` | required | Non-empty API key. |
-| `baseUrl` | `https://api.typesafe.ai/v1/systemone` | Must be an HTTP(S) URL without credentials, query parameters, or a fragment. |
-| `fetch` | `globalThis.fetch` | Inject a fetch-compatible function for tests or custom runtimes. |
-| `timeoutMs` | `30000` | Per-attempt timeout, from 1 to 300000 ms. |
-| `maxRetries` | `2` | Additional attempts for retryable failures, from 0 to 5. |
-| `retryDelayMs` | `250` | Initial exponential-backoff delay, from 0 to 60000 ms. |
-| `maxRetryDelayMs` | `10000` | Backoff and `Retry-After` cap, from 0 to 60000 ms. |
-| `signal` | none | Client-wide `AbortSignal`. |
-| `sleep` | internal timer | Inject retry sleep behavior; useful for deterministic tests. |
+| Option            | Default                                | Behavior                                                                     |
+| ----------------- | -------------------------------------- | ---------------------------------------------------------------------------- |
+| `apiKey`          | required                               | Non-empty API key.                                                           |
+| `baseUrl`         | `https://api.typesafe.ai/v1/systemone` | Must be an HTTP(S) URL without credentials, query parameters, or a fragment. |
+| `fetch`           | `globalThis.fetch`                     | Inject a fetch-compatible function for tests or custom runtimes.             |
+| `timeoutMs`       | `30000`                                | Per-attempt timeout, from 1 to 300000 ms.                                    |
+| `maxRetries`      | `2`                                    | Additional attempts for retryable failures, from 0 to 5.                     |
+| `retryDelayMs`    | `250`                                  | Initial exponential-backoff delay, from 0 to 60000 ms.                       |
+| `maxRetryDelayMs` | `10000`                                | Backoff and `Retry-After` cap, from 0 to 60000 ms.                           |
+| `signal`          | none                                   | Client-wide `AbortSignal`.                                                   |
+| `sleep`           | internal timer                         | Inject retry sleep behavior; useful for deterministic tests.                 |
 
 `evaluate(request, { signal })` also accepts a request-level `AbortSignal`. Client and request signals are both honored.
 Timeouts and cancellation return a failed Result and are not retried. Network failures are retried while attempts
