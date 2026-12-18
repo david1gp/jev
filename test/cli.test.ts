@@ -77,7 +77,7 @@ test("CLI primitive commands parse JSON flags and preserve named question batche
 
     expect(result.exitCode).toBe(0)
     expect(JSON.parse(result.stdout).answers.route.type).toBe("choice")
-    expect((server.requestBody?.questions as Record<string, unknown>).route).toEqual({
+    expect((server.requestBody!.questions as Record<string, unknown>).route).toEqual({
       type: "choice",
       instructions: "Which team?",
       criteria: { billing: null, technical: null },
