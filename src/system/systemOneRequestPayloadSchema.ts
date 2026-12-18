@@ -1,6 +1,6 @@
 import * as v from "valibot"
-import { stateSchema } from "../state/stateSchema.js"
 import { questionsSchema } from "../shared/questionsSchema.js"
+import { stateSchema } from "../state/stateSchema.js"
 import { systemOneImageSchema } from "./systemOneImageSchema.js"
 
 export const systemOneRequestPayloadSchema = v.object({

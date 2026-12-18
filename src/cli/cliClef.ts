@@ -1,5 +1,5 @@
 import { createResult, createResultError, type Result } from "@adaptive-ds/result"
-import { clefClientCreate, type ClefRequest, type SystemOneResponse } from "../index.js"
+import { type ClefRequest, clefClientCreate, type SystemOneResponse } from "../index.js"
 
 type CliClefInput = {
   readonly requestInput: unknown

@@ -1,5 +1,5 @@
-import type { DecisionsAnswer } from "./decisionsAnswerSchema.js"
 import type { Usage } from "../shared/usageSchema.js"
+import type { DecisionsAnswer } from "./decisionsAnswerSchema.js"
 
 export type DecisionsResponse = {
   readonly model?: string

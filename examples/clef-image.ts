@@ -1,5 +1,4 @@
-import { choice, noul } from "../src/index.js"
-import { clefClientCreate } from "../src/index.js"
+import { choice, clefClientCreate, noul } from "../src/index.js"
 import { exampleKeyRead, imageDataUrlRead } from "./exampleShared.js"
 
 const clientResult = clefClientCreate({

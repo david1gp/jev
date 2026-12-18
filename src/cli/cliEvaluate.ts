@@ -1,5 +1,5 @@
 import { createResult, createResultError, type Result } from "@adaptive-ds/result"
-import { systemOneClientCreate, type SystemOneRequest, type SystemOneResponse } from "../index.js"
+import { type SystemOneRequest, type SystemOneResponse, systemOneClientCreate } from "../index.js"
 
 type CliEvaluateInput = {
   readonly requestInput: unknown
