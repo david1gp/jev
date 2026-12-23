@@ -1,8 +1,7 @@
 import type { DecisionsScoreQuestion } from "./decisionsScoreSchema.js"
 
 export type DecisionsScoreLevels = readonly (
-  | string
-  | { readonly label: string; readonly description?: string | null }
+  string | { readonly label: string; readonly description?: string | null }
 )[]
 
 export function decisionsScore<const T extends DecisionsScoreLevels>(
