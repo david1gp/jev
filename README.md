@@ -570,6 +570,7 @@ using its `data`.
 ```sh
 bun install
 bun run format:check
+bun run lint          # bun lint
 bun run type-check
 bun test
 bun run build

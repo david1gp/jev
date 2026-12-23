@@ -50,13 +50,13 @@
     "build": "rm -rf ./dist && tsc -p ./tsconfig.lib.json && chmod +x ./dist/cli.js",
     "deploy": "bash ./ops/deploy.sh",
     "release": "bash ./ops/release.sh",
-    "format": "biome format --write .",
-    "format:check": "biome format .",
+    "format": "bun fmt --no-script",
+    "format:check": "bun fmt --no-script --check",
+    "lint": "bun lint --no-script",
     "check": "bun run format:check && bun run type-check && bun run test"
   },
   "devDependencies": {
     "@adaptive-ds/result": "^0.6.0",
-    "@biomejs/biome": "^2.6.11",
     "@types/bun": "^1.3.13",
     "typescript": "^7.1.2",
     "valibot": "^1.2.0"
