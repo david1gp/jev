@@ -79,7 +79,6 @@ test("system one client sends images and omits them when absent", async () => {
   const withImages = await result.data.evaluate({
     state: "Inspect this photo.",
     questions: { damaged: noul("Is it damaged?") },
-    // Images are typed on ClefRequest only; the shared wire runtime still forwards them.
     images: [imageUrl],
   } as never)
   expect(withImages.success).toBe(true)

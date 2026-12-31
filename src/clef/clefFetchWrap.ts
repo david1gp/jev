@@ -13,9 +13,7 @@ export function clefFetchWrap(fetchFn: SystemOneFetch): SystemOneFetch {
           headers: response.headers,
         })
       }
-    } catch {
-      // fall through with the original body
-    }
+    } catch {}
     return new Response(text, { status: response.status, headers: response.headers })
   }
 }
